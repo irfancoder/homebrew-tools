@@ -4,8 +4,8 @@
 class Team < Formula
   desc "Four Claude Code agents in the Herdr app: you lead, they build"
   homepage "https://github.com/irfancoder/agent-tools"
-  url "https://github.com/irfancoder/agent-tools/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "8addbdb098455b814d9cfff68623e7879bffd378d9657bb7f42f474852d02e14"
+  url "https://github.com/irfancoder/agent-tools/archive/refs/tags/v0.1.1.tar.gz"
+  sha256 "FILL IN after tagging v0.1.1"
 
   depends_on "bash" # the scripts need bash 4+; macOS has 3.2
   depends_on "coreutils"
@@ -16,15 +16,15 @@ class Team < Formula
   depends_on :macos
 
   def install
-    bash = Formula["bash"].opt_bin/"bash"
+    bash = formula_opt_bin("bash")/"bash"
     # GNU tools first on the scripts' PATH, as on NixOS. Opt paths, so they
     # survive upgrades of those formulae.
-    path = %w[coreutils gnu-sed grep].map { |f| Formula[f].opt_libexec/"gnubin" }
-    path << Formula["jq"].opt_bin
+    path = %w[coreutils gnu-sed grep].map { |f| formula_opt_libexec(f)/"gnubin" }
+    path << formula_opt_bin("jq")
     system bash, "build.sh", prefix, "herdr-wt", "team",
            "--bash", bash,
            "--path", path.join(":"),
-           "--share", opt_share/"agent-tools"
+           "--prefix", opt_prefix
   end
 
   def caveats
