@@ -5,16 +5,22 @@ Homebrew formulae for [irfancoder](https://github.com/irfancoder)'s tools.
 | Formula | What it is |
 |---|---|
 | `team` | Four Claude Code agents in the Herdr app: you lead, they build. From [agent-tools](https://github.com/irfancoder/agent-tools). |
+| `crew` | A self-driving Claude Code agent team for [agent-kit](https://github.com/irfancoder/agent-kit) projects. From agent-tools. |
+| `herdr-wt` | Git worktrees in Herdr's layout. team and crew install it for you. From agent-tools. |
 
 ```bash
 brew install irfancoder/tools/team
 ```
 
-Updates: `brew upgrade team`.
+```bash
+brew install irfancoder/tools/crew
+```
+
+Updates: `brew upgrade`.
 
 ## Releasing a new version
 
-Tag the tool's repo, then in its formula update `url` to the new tag's tarball and `sha256` to its checksum:
+Tag the tool's repo, then in each of its formulae (agent-tools: `team`, `crew`, `herdr-wt`) update `url` to the new tag's tarball and `sha256` to its checksum:
 
 ```bash
 curl -sL https://github.com/irfancoder/agent-tools/archive/refs/tags/vX.Y.Z.tar.gz | shasum -a 256
@@ -23,5 +29,5 @@ curl -sL https://github.com/irfancoder/agent-tools/archive/refs/tags/vX.Y.Z.tar.
 Check the formula before pushing:
 
 ```bash
-brew install --build-from-source irfancoder/tools/team && brew test team && brew audit --strict team
+brew reinstall --build-from-source irfancoder/tools/team irfancoder/tools/crew && brew test team crew herdr-wt && brew audit --strict irfancoder/tools/team irfancoder/tools/crew irfancoder/tools/herdr-wt
 ```
