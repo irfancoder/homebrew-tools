@@ -15,8 +15,8 @@ class Crew < Formula
   depends_on "grep"
   depends_on "irfancoder/tools/herdr-wt"
   depends_on "jq"
-  depends_on "node@24" # agent-kit's scripts (crew env, crew preview)
   depends_on :macos
+  depends_on "node@24" # agent-kit's scripts (crew env, crew preview)
 
   def install
     bash = formula_opt_bin("bash")/"bash"
