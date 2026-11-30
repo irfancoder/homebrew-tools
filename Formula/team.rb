@@ -4,8 +4,8 @@
 class Team < Formula
   desc "Four Claude Code agents in the Herdr app: you lead, they build"
   homepage "https://github.com/irfancoder/agent-tools"
-  url "https://github.com/irfancoder/agent-tools/archive/refs/tags/v0.1.1.tar.gz"
-  sha256 "8ec16b8221d83391a1a1ee8c4fb2f6130a18440da2b9c1c7a68420e365c48898"
+  url "https://github.com/irfancoder/agent-tools/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "ff1654f5768f121a1923eac551c20204dc9010e7bfd44ef252a44c793b63edc1"
 
   depends_on "bash" # the scripts need bash 4+; macOS has 3.2
   depends_on "coreutils"
