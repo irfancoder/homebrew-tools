@@ -1,16 +1,16 @@
-# reka from irfancoder/agent-tools: ux, ui, a critic and design variants, as
-# terminals in the Herdr app. You agree a UX plan, pick from rendered designs,
-# and get a .design/ handoff to build from.
+# reka from irfancoder/agent-tools: one ux agent, as a terminal in the Herdr
+# app. You agree a UX plan, lock a concept on impeccable's decision page,
+# approve a standalone prototype, and get a .design/ handoff to build from.
 # To release: tag agent-tools, then run bin/update-agent-tools.
 class Reka < Formula
   desc "Claude Code agents that settle a UI design before anyone codes it"
   homepage "https://github.com/irfancoder/agent-tools"
-  url "https://github.com/irfancoder/agent-tools/archive/refs/tags/v0.3.3.tar.gz"
-  sha256 "a3c883d179bd6ae2d8dbf93f7ff919129fff546664a4208310655aa9b6cde4c3"
+  url "https://github.com/irfancoder/agent-tools/archive/refs/tags/v0.3.4.tar.gz"
+  sha256 "c79c810ebb4d81cc26fffa545c1650a0c170b751787d704616d9a0ecd6fd2ffa"
 
   depends_on "bash" # the scripts need bash 4+; macOS has 3.2
   depends_on "coreutils"
-  depends_on "gh" # ui opens the design/<id> PR with your `gh auth login`
+  depends_on "gh" # ux opens the design/<id> PR with your `gh auth login`
   depends_on "gnu-sed"
   depends_on "grep"
   depends_on "irfancoder/tools/herdr-wt"
@@ -36,12 +36,14 @@ class Reka < Formula
         - the Herdr app, with this Mac added (it installs hc)
         - Claude Code (claude), signed in
         - gh, signed in: gh auth login
+        - the impeccable skill, at the version reka was tested with:
+          reka impeccable use tested   (needs Node's npx)
       Then, in a repo: reka start
     EOS
   end
 
   test do
-    assert_match "a UX plan, rival designs", shell_output("#{bin}/reka help")
+    assert_match "a UX plan, rival concepts", shell_output("#{bin}/reka help")
     assert_equal "reka v#{version}\n", shell_output("#{bin}/reka version")
   end
 end

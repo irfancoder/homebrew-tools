@@ -26,7 +26,18 @@ case "${1:-}" in
   *) tag="$1" ;;
 esac
 
-current="$(sed -n 's|.*/archive/refs/tags/\(v[^"]*\)\.tar\.gz".*|\1|p' "$root/Formula/team.rb")"
+# Every formula must be here, and this checkout up to date: a formula missing
+# locally would otherwise be skipped (perl -pi only warns on a missing file),
+# and the pull before pushing would bring it back at its old tag.
+for f in "${formulae[@]}"; do
+  [[ -f "$root/Formula/$f.rb" ]] || { echo "Formula/$f.rb is missing; pull first" >&2; exit 1; }
+done
+git -C "$root" fetch -q origin
+behind="$(git -C "$root" rev-list --count HEAD..origin/main)"
+[[ "$behind" == 0 ]] || { echo "This checkout is $behind commit(s) behind origin/main; pull first" >&2; exit 1; }
+
+# The tags the formulae point at now (more than one if they've drifted).
+current="$(for f in "${formulae[@]}"; do sed -n 's|.*/archive/refs/tags/\(v[^"]*\)\.tar\.gz".*|\1|p' "$root/Formula/$f.rb"; done | sort -u | paste -sd' ' -)"
 
 if [[ -z "$tag" ]]; then
   # Tags, not releases: the README's release steps only tag agent-tools.
@@ -63,5 +74,5 @@ done
 cat <<EOF
 
 Next: review \`git diff\`, then run the checks in README.md and commit as
-"team, crew, herdr-wt ${tag#v}".
+"team, crew, reka, herdr-wt ${tag#v}".
 EOF
