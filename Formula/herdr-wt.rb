@@ -5,8 +5,8 @@
 class HerdrWt < Formula
   desc "Git worktrees in Herdr's layout, opened as spaces in the Herdr app"
   homepage "https://github.com/irfancoder/agent-tools"
-  url "https://github.com/irfancoder/agent-tools/archive/refs/tags/v0.3.4.tar.gz"
-  sha256 "c79c810ebb4d81cc26fffa545c1650a0c170b751787d704616d9a0ecd6fd2ffa"
+  url "https://github.com/irfancoder/agent-tools/archive/refs/tags/v0.3.5.tar.gz"
+  sha256 "104a07010802ae0ca52534ecbd1d50152a913504a09289fb23834d5db53ad485"
 
   depends_on "bash" # the scripts need bash 4+; macOS has 3.2
   depends_on "coreutils"
