@@ -4,8 +4,8 @@
 class Crew < Formula
   desc "Self-driving Claude Code agent team for agent-kit projects, in the Herdr app"
   homepage "https://github.com/irfancoder/agent-tools"
-  url "https://github.com/irfancoder/agent-tools/archive/refs/tags/v0.3.1.tar.gz"
-  sha256 "3737f1903afb9e7b9a8dbc85f2335c064450c452339edfeca2b57651ad017ac0"
+  url "https://github.com/irfancoder/agent-tools/archive/refs/tags/v0.3.2.tar.gz"
+  sha256 "3edea3b00974733a9fd78c18d671e7c5f8515b09260b16a659ef538d63b01ce4"
 
   depends_on "bash" # the scripts need bash 4+; macOS has 3.2
   depends_on "coreutils"
@@ -19,6 +19,9 @@ class Crew < Formula
   depends_on "node@24" # agent-kit's scripts (crew env, crew preview)
 
   def install
+    # What `crew version` prints: this formula's version, from the tag in
+    # url, so a release whose VERSION file wasn't bumped still reports it right.
+    (buildpath/"VERSION").atomic_write "#{version}\n"
     bash = formula_opt_bin("bash")/"bash"
     # GNU tools first on the script's PATH, as on NixOS. Opt paths, so they
     # survive upgrades of those formulae. lsof is macOS's own.
@@ -43,5 +46,6 @@ class Crew < Formula
 
   test do
     assert_match "self-driving agent team", shell_output("#{bin}/crew help")
+    assert_equal "crew v#{version}\n", shell_output("#{bin}/crew version")
   end
 end
