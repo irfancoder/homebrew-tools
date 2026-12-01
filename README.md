@@ -6,7 +6,8 @@ Homebrew formulae for [irfancoder](https://github.com/irfancoder)'s tools.
 |---|---|
 | `team` | Four Claude Code agents in the Herdr app: you lead, they build. From [agent-tools](https://github.com/irfancoder/agent-tools). |
 | `crew` | A self-driving Claude Code agent team for [agent-kit](https://github.com/irfancoder/agent-kit) projects. From agent-tools. |
-| `herdr-wt` | Git worktrees in Herdr's layout. team and crew install it for you. From agent-tools. |
+| `reka` | Claude Code agents that settle a UI design before anyone codes it: a UX plan, rival designs, your pick. From agent-tools. |
+| `herdr-wt` | Git worktrees in Herdr's layout. team, crew and reka install it for you. From agent-tools. |
 
 ```bash
 brew install irfancoder/tools/team
@@ -16,11 +17,15 @@ brew install irfancoder/tools/team
 brew install irfancoder/tools/crew
 ```
 
+```bash
+brew install irfancoder/tools/reka
+```
+
 Updates: `brew upgrade`.
 
 ## Releasing a new version
 
-Tag the tool's repo, then point its formulae (agent-tools: `team`, `crew`, `herdr-wt`) at the new tag. `bin/update-agent-tools` finds agent-tools' latest tag and rewrites each formula's `url` and `sha256`:
+Tag the tool's repo, then point its formulae (agent-tools: `team`, `crew`, `reka`, `herdr-wt`) at the new tag. `bin/update-agent-tools` finds agent-tools' latest tag and rewrites each formula's `url` and `sha256`:
 
 ```bash
 bin/update-agent-tools --check   # current vs latest tag, changes nothing
@@ -36,5 +41,5 @@ curl -sL https://github.com/irfancoder/agent-tools/archive/refs/tags/vX.Y.Z.tar.
 Check the formula before pushing:
 
 ```bash
-brew reinstall --build-from-source irfancoder/tools/team irfancoder/tools/crew && brew test team crew herdr-wt && brew audit --strict irfancoder/tools/team irfancoder/tools/crew irfancoder/tools/herdr-wt
+brew reinstall --build-from-source irfancoder/tools/team irfancoder/tools/crew irfancoder/tools/reka && brew test team crew reka herdr-wt && brew audit --strict irfancoder/tools/team irfancoder/tools/crew irfancoder/tools/reka irfancoder/tools/herdr-wt
 ```
