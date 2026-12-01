@@ -20,7 +20,14 @@ Updates: `brew upgrade`.
 
 ## Releasing a new version
 
-Tag the tool's repo, then in each of its formulae (agent-tools: `team`, `crew`, `herdr-wt`) update `url` to the new tag's tarball and `sha256` to its checksum:
+Tag the tool's repo, then point its formulae (agent-tools: `team`, `crew`, `herdr-wt`) at the new tag. `bin/update-agent-tools` finds agent-tools' latest tag and rewrites each formula's `url` and `sha256`:
+
+```bash
+bin/update-agent-tools --check   # current vs latest tag, changes nothing
+bin/update-agent-tools           # update to the latest tag (or pass one: v0.3.3)
+```
+
+By hand, the checksum is:
 
 ```bash
 curl -sL https://github.com/irfancoder/agent-tools/archive/refs/tags/vX.Y.Z.tar.gz | shasum -a 256

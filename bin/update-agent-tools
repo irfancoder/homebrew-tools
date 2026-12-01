@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# Points this tap's agent-tools formulae (team, crew, herdr-wt) at a tag of
+# irfancoder/agent-tools: rewrites each formula's url and sha256.
+#
+#   bin/update-agent-tools            # the latest tag
+#   bin/update-agent-tools v0.3.3     # a given tag
+#   bin/update-agent-tools --check    # print current and latest; change nothing
+#
+# Needs gh (signed in), curl and shasum. It edits files only; review the diff,
+# then run the checks in README.md before committing.
+set -euo pipefail
+
+repo="irfancoder/agent-tools"
+formulae=(team crew herdr-wt)
+root="$(cd "$(dirname "$0")/.." && pwd)"
+
+usage() { sed -n '2,10s/^# \{0,1\}//p' "$0"; }
+
+check=false
+tag=""
+case "${1:-}" in
+  -h | --help) usage; exit 0 ;;
+  --check) check=true ;;
+  "") ;;
+  -*) usage >&2; exit 2 ;;
+  *) tag="$1" ;;
+esac
+
+current="$(sed -n 's|.*/archive/refs/tags/\(v[^"]*\)\.tar\.gz".*|\1|p' "$root/Formula/team.rb")"
+
+if [[ -z "$tag" ]]; then
+  # Tags, not releases: the README's release steps only tag agent-tools.
+  tag="$(gh api "repos/$repo/tags" --jq '[.[].name | select(test("^v[0-9]+\\.[0-9]+\\.[0-9]+$"))] | sort_by(ltrimstr("v") | split(".") | map(tonumber)) | last')"
+  [[ -n "$tag" && "$tag" != null ]] || { echo "No vX.Y.Z tags found on $repo" >&2; exit 1; }
+fi
+[[ "$tag" == v* ]] || tag="v$tag"
+
+echo "current: $current"
+echo "latest:  $tag"
+$check && exit 0
+
+if [[ "$tag" == "$current" ]]; then
+  echo "Formulae already point at $tag."
+  exit 0
+fi
+
+url="https://github.com/$repo/archive/refs/tags/$tag.tar.gz"
+tmp="$(mktemp)"
+trap 'rm -f "$tmp"' EXIT
+curl -fsSL "$url" -o "$tmp" || { echo "Couldn't download $url" >&2; exit 1; }
+sha="$(shasum -a 256 "$tmp" | cut -d' ' -f1)"
+echo "sha256:  $sha"
+
+for f in "${formulae[@]}"; do
+  file="$root/Formula/$f.rb"
+  URL="$url" SHA="$sha" perl -0pi -e '
+    s|^(\s*url\s+")https://github\.com/irfancoder/agent-tools/archive/refs/tags/[^"]+(")|$1$ENV{URL}$2|m or die "no url line\n";
+    s|^(\s*sha256\s+")[0-9a-f]{64}(")|$1$ENV{SHA}$2|m or die "no sha256 line\n";
+  ' "$file"
+  echo "updated Formula/$f.rb"
+done
+
+cat <<EOF
+
+Next: review \`git diff\`, then run the checks in README.md and commit as
+"team, crew, herdr-wt ${tag#v}".
+EOF
