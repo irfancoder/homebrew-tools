@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Points this tap's agent-tools formulae (team, crew, herdr-wt) at a tag of
+# Points this tap's agent-tools formulae (team, crew, reka, herdr-wt) at a tag of
 # irfancoder/agent-tools: rewrites each formula's url and sha256.
 #
 #   bin/update-agent-tools            # the latest tag
@@ -11,7 +11,7 @@
 set -euo pipefail
 
 repo="irfancoder/agent-tools"
-formulae=(team crew herdr-wt)
+formulae=(team crew reka herdr-wt)
 root="$(cd "$(dirname "$0")/.." && pwd)"
 
 usage() { sed -n '2,10s/^# \{0,1\}//p' "$0"; }
