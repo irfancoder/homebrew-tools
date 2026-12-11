@@ -4,8 +4,8 @@
 class Crew < Formula
   desc "Self-driving Claude Code agent team for agent-kit projects, in the Herdr app"
   homepage "https://github.com/irfancoder/agent-tools"
-  url "https://github.com/irfancoder/agent-tools/archive/refs/tags/v0.6.1.tar.gz"
-  sha256 "2732673da03fea02a1e9ab6b391f06a534f778b67e659b02e24e2cd4b9415b05"
+  url "https://github.com/irfancoder/agent-tools/archive/refs/tags/v0.6.2.tar.gz"
+  sha256 "1fe3d2218aad40797fda8ac87762c0f852324cd19159c8360301ad2a63214de9"
 
   depends_on "bash" # the scripts need bash 4+; macOS has 3.2
   depends_on "coreutils"
