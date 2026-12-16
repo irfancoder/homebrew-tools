@@ -5,8 +5,8 @@
 class Reka < Formula
   desc "Claude Code agents that settle a UI design before anyone codes it"
   homepage "https://github.com/irfancoder/agent-tools"
-  url "https://github.com/irfancoder/agent-tools/archive/refs/tags/v0.6.2.tar.gz"
-  sha256 "1fe3d2218aad40797fda8ac87762c0f852324cd19159c8360301ad2a63214de9"
+  url "https://github.com/irfancoder/agent-tools/archive/refs/tags/v0.7.0.tar.gz"
+  sha256 "4a32af08577ffa8920b416bd66e076dc5260161c9f98d35d56febb19315243e4"
 
   depends_on "bash" # the scripts need bash 4+; macOS has 3.2
   depends_on "coreutils"
